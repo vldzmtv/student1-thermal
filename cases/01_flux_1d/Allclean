@@ -25,7 +25,8 @@ echo "Removing Case 01 comparison results..."
 rm -f \
     "$ROOT_DIR/results/case01_comparison.csv" \
     "$ROOT_DIR/results/case01_summary.csv" \
-    "$ROOT_DIR/results/case01_comparison.png"
+    "$ROOT_DIR/results/case01_comparison.png" \
+    "$ROOT_DIR/results/case01_three_profiles.png"
 
 echo
 echo "Allclean Case 01 completed."

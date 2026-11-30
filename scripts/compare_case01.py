@@ -335,6 +335,67 @@ def main():
     fig.savefig(plot_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
+    # Dedicated three-time profile plot required by section 10.5.
+    three_times = (0.1, 0.3, 0.5)
+    selected_profiles = []
+
+    for target in three_times:
+        time, data = min(
+            profiles,
+            key=lambda item: abs(item[0] - target)
+        )
+
+        if abs(time - target) > 1e-9:
+            raise ValueError(
+                f"Required profile time {target:g} s is unavailable"
+            )
+
+        selected_profiles.append((time, data))
+
+    fig_three, ax_three = plt.subplots(figsize=(11, 7))
+
+    for time, data in selected_profiles:
+        z = [row["z_mm"] for row in data]
+        numerical = [row["T_openfoam_K"] for row in data]
+        analytical = [row["T_analytical_K"] for row in data]
+
+        numerical_line, = ax_three.plot(
+            z,
+            numerical,
+            "o-",
+            markersize=4,
+            linewidth=1.5,
+            label=f"OpenFOAM, t={time:g} s"
+        )
+
+        ax_three.plot(
+            z,
+            analytical,
+            "--",
+            linewidth=2,
+            color=numerical_line.get_color(),
+            label=f"Аналитика, t={time:g} s"
+        )
+
+    ax_three.set_title(
+        "Case 01: температурные профили в три момента времени",
+        fontsize=12
+    )
+    ax_three.set_xlabel("Глубина z, мм", fontsize=11)
+    ax_three.set_ylabel("Температура, K", fontsize=11)
+    ax_three.tick_params(axis="both", labelsize=10)
+    ax_three.grid(True, linestyle="--", alpha=0.6)
+    ax_three.legend(fontsize=10, ncol=2)
+    fig_three.tight_layout()
+
+    three_profiles_path = output_dir / "case01_three_profiles.png"
+    fig_three.savefig(
+        three_profiles_path,
+        dpi=300,
+        bbox_inches="tight"
+    )
+    plt.close(fig_three)
+
     maximum_local = max(local_errors)
     maximum_absolute = max(
         row["max_absolute_error_K"] for row in summary_rows

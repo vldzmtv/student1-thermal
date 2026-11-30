@@ -6,13 +6,13 @@
 S1-work/
 ├── FIP-1.0/                              # Исходный пакет FIP-1.0
 ├── cases/
-│   ├── 00_adiabatic_cube/                # Case 00 — адиабатический нагрев
+│   ├── 00_adiabatic_cube/                # Case 00
 │   │   ├── 0/
 │   │   ├── constant/
 │   │   ├── system/
 │   │   ├── Allrun
 │   │   └── Allclean
-│   └── 01_flux_1d/                       # Case 01 — одномерный тепловой поток
+│   └── 01_flux_1d/                       # Case 01
 │       ├── 0/
 │       ├── constant/
 │       ├── system/
@@ -21,22 +21,23 @@ S1-work/
 │       └── Allclean
 ├── doc/
 │   ├── 00_adiabatic_cube.md              # Документация Case 00
-│   └── 01_flux_1d.md                    # Документация Case 01
+│   └── 01_flux_1d.md                     # Документация Case 01
 ├── env/                                  # Сведения об окружении и проверках
 ├── results/
-│   ├── temperature.csv                  # Температурные данные Case 00
-│   ├── T_vs_time.png                    # График Case 00
-│   ├── case01_comparison.csv            # Сравнение Case 01
-│   ├── case01_summary.csv               # Сводка ошибок Case 01
-│   ├── case01_comparison.png            # График сравнения Case 01
-│   └── case01_full_depth/               # Доп. проверка на глубине 20 мм
+│   ├── temperature.csv                   # Температурные данные Case 00
+│   ├── T_vs_time.png                     # График Case 00
+│   ├── case01_comparison.csv             # Сравнение Case 01
+│   ├── case01_summary.csv                # Сводка ошибок Case 01
+│   ├── case01_comparison.png             # Общий график сравнения Case 01
+│   ├── case01_three_profiles.png         # T(z) аналитика в три момента времени
+│   └── case01_full_depth/                # Доп. проверка на глубине 20 мм
 ├── scripts/
-│   ├── extract_temperature.py           # Извлечение температуры Case 00
-│   ├── plot_temperature.py              # Построение графика Case 00
-│   └── compare_case01.py                # Сравнение Case 01 с аналитикой
-├── Allclean                             # Очистка Case 00
-├── Allrun                               # Запуск Case 00
-├── meta.json                            # Метаданные Case 00
+│   ├── extract_temperature.py            # Извлечение температуры Case 00
+│   ├── plot_temperature.py               # Построение графика Case 00
+│   └── compare_case01.py                 # Сравнение Case 01 с аналитикой
+├── Allclean                              # Очистка Case 00
+├── Allrun                                # Запуск Case 00
+├── meta.json                             # Метаданные Case 00
 └── README.md
 ```
 
@@ -255,7 +256,8 @@ cases/01_flux_1d/Allrun
 
 - `results/case01_comparison.csv` — подробные данные сравнения;
 - `results/case01_summary.csv` — сводные показатели погрешности;
-- `results/case01_comparison.png` — графическое сравнение численного и аналитического решений.
+- `results/case01_comparison.png` — общий график сравнения численного и аналитического решений с оценкой ошибки;
+- `results/case01_three_profiles.png` — температурные профили OpenFOAM и аналитического решения при t = 0.1, 0.3 и 0.5 с.
 
 Дополнительные результаты проверки по всей глубине расчётной области сохраняются в `results/case01_full_depth/`.
 
