@@ -17,3 +17,8 @@ out/*/grid_T.npz
 **/constant/polyMesh/
 .venv/
 .venv-clean/
+
+# Local sensitivity experiments (not part of the submitted cases)
+/cases/01_sensitivity_*/
+/results/sensitivity/
+/scripts/run_sensitivity_tests.sh

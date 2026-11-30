@@ -1,0 +1,137 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _be01ca78-20240625 OPENFOAM=2406 version=2406
+Arch   : "LSB;label=32;scalar=64"
+Exec   : postProcess -func writeCellCentres -time 0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5
+Date   : Nov 30 2026
+Time   : 15:07:22
+Host   : d5d3fd38f397
+PID    : 51535
+I/O    : uncollated
+Case   : /home/openfoam/S1-work/cases/01_flux_1d
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0.05
+
+Time = 0.05
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.05
+    Writing the x component field of the cell-centres Cx to 0.05
+    Writing the y component field of the cell-centres Cy to 0.05
+    Writing the z component field of the cell-centres Cz to 0.05
+
+Time = 0.1
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.1
+    Writing the x component field of the cell-centres Cx to 0.1
+    Writing the y component field of the cell-centres Cy to 0.1
+    Writing the z component field of the cell-centres Cz to 0.1
+
+Time = 0.15
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.15
+    Writing the x component field of the cell-centres Cx to 0.15
+    Writing the y component field of the cell-centres Cy to 0.15
+    Writing the z component field of the cell-centres Cz to 0.15
+
+Time = 0.2
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.2
+    Writing the x component field of the cell-centres Cx to 0.2
+    Writing the y component field of the cell-centres Cy to 0.2
+    Writing the z component field of the cell-centres Cz to 0.2
+
+Time = 0.25
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.25
+    Writing the x component field of the cell-centres Cx to 0.25
+    Writing the y component field of the cell-centres Cy to 0.25
+    Writing the z component field of the cell-centres Cz to 0.25
+
+Time = 0.3
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.3
+    Writing the x component field of the cell-centres Cx to 0.3
+    Writing the y component field of the cell-centres Cy to 0.3
+    Writing the z component field of the cell-centres Cz to 0.3
+
+Time = 0.35
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.35
+    Writing the x component field of the cell-centres Cx to 0.35
+    Writing the y component field of the cell-centres Cy to 0.35
+    Writing the z component field of the cell-centres Cz to 0.35
+
+Time = 0.4
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.4
+    Writing the x component field of the cell-centres Cx to 0.4
+    Writing the y component field of the cell-centres Cy to 0.4
+    Writing the z component field of the cell-centres Cz to 0.4
+
+Time = 0.45
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.45
+    Writing the x component field of the cell-centres Cx to 0.45
+    Writing the y component field of the cell-centres Cy to 0.45
+    Writing the z component field of the cell-centres Cz to 0.45
+
+Time = 0.5
+
+Reading fields:
+
+Executing functionObjects
+writeCellCentres writeCellCentres write:
+    writing cell-centres field C to 0.5
+    Writing the x component field of the cell-centres Cx to 0.5
+    Writing the y component field of the cell-centres Cy to 0.5
+    Writing the z component field of the cell-centres Cz to 0.5
+
+End

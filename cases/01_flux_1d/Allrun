@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+CASE_DIR="$ROOT_DIR/cases/01_flux_1d"
+LOG_DIR="$CASE_DIR/logs"
+
+mkdir -p "$LOG_DIR"
+
+if [[ -z "${WM_PROJECT_DIR:-}" ]]; then
+    echo "ERROR: OpenFOAM environment is not loaded."
+    echo "Source the OpenFOAM bashrc before running Allrun."
+    exit 1
+fi
+
+PYTHON="${PYTHON:-$ROOT_DIR/.venv/bin/python}"
+
+if [[ ! -x "$PYTHON" ]]; then
+    echo "ERROR: Python virtual environment not found: $PYTHON"
+    exit 1
+fi
+
+cd "$CASE_DIR"
+
+echo "=== 1. blockMesh ==="
+blockMesh > "$LOG_DIR/log.blockMesh" 2>&1
+
+echo "=== 2. checkMesh ==="
+checkMesh > "$LOG_DIR/log.checkMesh" 2>&1
+
+echo "=== 3. laplacianFoam ==="
+laplacianFoam > "$LOG_DIR/log.laplacianFoam" 2>&1
+
+echo "=== 4. Write cell centres ==="
+mapfile -t TIMES < <(foamListTimes -noZero)
+
+if [[ ${#TIMES[@]} -eq 0 ]]; then
+    echo "ERROR: No calculated time directories found."
+    exit 1
+fi
+
+TIME_LIST="$(IFS=,; echo "${TIMES[*]}")"
+
+postProcess \
+    -func writeCellCentres \
+    -time "$TIME_LIST" \
+    > "$LOG_DIR/log.writeCellCentres" 2>&1
+
+echo "=== 5. Compare with analytical solution ==="
+"$PYTHON" "$ROOT_DIR/scripts/compare_case01.py" \
+    --case "$CASE_DIR" \
+    --output-dir "$ROOT_DIR/results"
+
+echo
+echo "Allrun Case 01 completed successfully."
