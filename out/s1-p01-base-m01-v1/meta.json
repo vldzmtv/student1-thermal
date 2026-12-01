@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0",
+  "run_id": "s1-p01-base-m01-v1",
+  "fip_version": "FIP-1.0",
+  "producer": "student1",
+  "module": "thermal",
+  "case_id": "P01",
+  "regime_id": "REG-01",
+  "material_id": "steel_1045_v1",
+  "frame": "plate_v1",
+  "units": "SI",
+  "grid_id": "G-P01",
+  "grid_points": 72900,
+  "n_times": 71,
+  "symmetry_factor": 2.0,
+  "solver": {
+    "name": "laplacianFoam",
+    "openfoam": "v2406",
+    "custom": "scalarCodedSource"
+  },
+  "git": {
+    "repo": "student1-thermal",
+    "commit": "33c732ae6bfa00c2c1f925cb300881441d5aed65",
+    "tag": null,
+    "working_tree_clean": false
+  },
+  "mesh": {
+    "id": "M01",
+    "cells": 153600,
+    "delta_x_m": 0.0005,
+    "delta_y_m": 0.0005,
+    "delta_z_surface_m": 0.0001,
+    "delta_min_m": 0.0001,
+    "checkMesh": "passed",
+    "mesh_convergence": "not_tested"
+  },
+  "time": {
+    "t_start_s": 0.0,
+    "t_end_s": 20.0,
+    "dt_s": 0.0001,
+    "final_T_min_K": 432.339700524,
+    "final_T_max_K": 433.865039528,
+    "end_condition": "not_satisfied",
+    "required_final_T_max_K": 295.15,
+    "clock_time_s": 8711,
+    "execution_time_s": 8097.27
+  },
+  "physics": {
+    "melting": false,
+    "convection": true,
+    "radiation": true,
+    "latent_heat": false,
+    "properties": "constant",
+    "lambda_W_mK": 48.0,
+    "cp_J_kgK": 470.0,
+    "rho_kg_m3": 7850.0,
+    "rhoCp_J_m3K": 3689500.0,
+    "alpha_m2_s": 1.301e-05,
+    "T_ref_K": 423.15
+  },
+  "regime": {
+    "power_W": 1200.0,
+    "speed_m_s": 0.01,
+    "beam_radius_m": 0.0015,
+    "spot_convention": "1/e2_intensity",
+    "beam_profile": "gaussian",
+    "absorptivity": 0.35,
+    "preheat_K": 423.15,
+    "ambient_K": 293.15,
+    "layer_depth_m": 0.0002,
+    "t_on_s": 0.0,
+    "t_off_s": 2.0,
+    "convection_h_W_m2K": 15.0,
+    "emissivity": 0.7
+  },
+  "verification": {
+    "status": "not_verified",
+    "rosenthal_rel_err": null,
+    "mesh_convergence_rel_err": null,
+    "A5": "not_evaluated",
+    "notes": [
+      "The solver completed successfully.",
+      "The mesh passed checkMesh.",
+      "The REG-01 final cooling condition was not satisfied.",
+      "The A5 Rosenthal comparison has not been completed.",
+      "Mesh convergence has not been evaluated.",
+      "Melting and latent heat are not included in this Level A model."
+    ]
+  },
+  "assumptions": [
+    "Constant thermal properties based on the Level A steel_1045_v1 values.",
+    "Gaussian finite-radius volumetric heat source.",
+    "Half-domain model with symmetry at y=0.",
+    "Convection and surface radiation are applied at non-symmetry boundaries.",
+    "Melting, latent heat and temperature-dependent material properties are not modeled.",
+    "Rosenthal comparison and mesh convergence remain pending."
+  ]
+}

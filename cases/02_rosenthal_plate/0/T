@@ -1,0 +1,84 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions [0 0 0 1 0 0 0];
+
+internalField uniform 423.15;
+
+boundaryField
+{
+    xMin
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        kappaMethod     function;
+        kappaValue      constant 48;
+        alphaValue      constant 1.301e-05;
+        h               constant 15;
+        Ta              constant 293.15;
+        emissivity      0.7;
+        value           uniform 423.15;
+    }
+
+    xMax
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        kappaMethod     function;
+        kappaValue      constant 48;
+        alphaValue      constant 1.301e-05;
+        h               constant 15;
+        Ta              constant 293.15;
+        emissivity      0.7;
+        value           uniform 423.15;
+    }
+
+    yMin
+    {
+        type symmetryPlane;
+    }
+
+    yMax
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        kappaMethod     function;
+        kappaValue      constant 48;
+        alphaValue      constant 1.301e-05;
+        h               constant 15;
+        Ta              constant 293.15;
+        emissivity      0.7;
+        value           uniform 423.15;
+    }
+
+    zMin
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        kappaMethod     function;
+        kappaValue      constant 48;
+        alphaValue      constant 1.301e-05;
+        h               constant 15;
+        Ta              constant 293.15;
+        emissivity      0.7;
+        value           uniform 423.15;
+    }
+
+    zMax
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        kappaMethod     function;
+        kappaValue      constant 48;
+        alphaValue      constant 1.301e-05;
+        h               constant 15;
+        Ta              constant 293.15;
+        emissivity      0.7;
+        value           uniform 423.15;
+    }
+}

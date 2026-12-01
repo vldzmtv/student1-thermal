@@ -1,0 +1,110 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+scale 1;
+
+vertices
+(
+    // z = 0.000 m
+    (0.000  0.000  0.000)
+    (0.040  0.000  0.000)
+    (0.040  0.012  0.000)
+    (0.000  0.012  0.000)
+
+    // z = 0.010 m: interface
+    (0.000  0.000  0.010)
+    (0.040  0.000  0.010)
+    (0.040  0.012  0.010)
+    (0.000  0.012  0.010)
+
+    // z = 0.016 m: irradiated surface
+    (0.000  0.000  0.016)
+    (0.040  0.000  0.016)
+    (0.040  0.012  0.016)
+    (0.000  0.012  0.016)
+);
+
+blocks
+(
+    // Lower region: dz = 0.5 mm
+    hex (0 1 2 3 4 5 6 7) (80 24 20)
+        simpleGrading (1 1 1)
+
+    // Upper region: dz = 0.1 mm
+    hex (4 5 6 7 8 9 10 11) (80 24 60)
+        simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    xMin
+    {
+        type patch;
+        faces
+        (
+            (0 3 7 4)
+            (4 7 11 8)
+        );
+    }
+
+    xMax
+    {
+        type patch;
+        faces
+        (
+            (1 2 6 5)
+            (5 6 10 9)
+        );
+    }
+
+    yMin
+    {
+        type symmetryPlane;
+        faces
+        (
+            (0 1 5 4)
+            (4 5 9 8)
+        );
+    }
+
+    yMax
+    {
+        type patch;
+        faces
+        (
+            (3 7 6 2)
+            (7 11 10 6)
+        );
+    }
+
+    zMin
+    {
+        type patch;
+        faces
+        (
+            (0 1 2 3)
+        );
+    }
+
+    zMax
+    {
+        type patch;
+        faces
+        (
+            (8 11 10 9)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);

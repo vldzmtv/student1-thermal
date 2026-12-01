@@ -1,0 +1,20 @@
+gridSample
+{
+    type sets;
+    libs ("libsampling.so");
+
+    writeControl writeTime;
+    setFormat raw;
+    interpolationScheme cellPoint;
+    fields (T);
+
+    sets
+    (
+        canonical
+        {
+            type cloud;
+            axis xyz;
+            points #include "points_P01";
+        }
+    );
+}

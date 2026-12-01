@@ -1,0 +1,25 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      laserProperties;
+}
+
+power           1200.0;
+absorptivity    0.35;
+
+beamRadius      0.0015;
+layerDepth      0.0002;
+
+speed           0.010;
+xStart          0.010;
+yTrack          0.000;
+zSurface        0.016;
+
+rhoCp           3689500.0;
+
+tOn             0.0;
+tOff            2.0;
+
+divideByRhoCp   true;
