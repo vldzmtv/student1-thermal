@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$CASE_DIR/../.." && pwd)"
+
+cd "$CASE_DIR"
+
+foamListTimes -noZero -rm
+
+rm -rf postProcessing
+rm -rf constant/polyMesh
+rm -f "$ROOT_DIR/results/temperature.csv"
+rm -f "$ROOT_DIR/results/temperature_check.csv"
+rm -f "$ROOT_DIR/results/T_vs_time.png"
+
+echo "Allclean completed."

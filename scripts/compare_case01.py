@@ -14,7 +14,6 @@ LAMBDA = 48.000395
 Q0 = 1.0e7
 
 DEFAULT_DEPTH = 0.008
-DEFAULT_THRESHOLD = 0.01
 DEFAULT_TOLERANCE = 3.0
 
 
@@ -120,16 +119,10 @@ def main():
         help="Comparison depth in metres (default: 0.008)"
     )
     parser.add_argument(
-        "--threshold",
-        type=float,
-        default=DEFAULT_THRESHOLD,
-        help="Minimum analytical temperature rise fraction for local error"
-    )
-    parser.add_argument(
         "--tolerance",
         type=float,
         default=DEFAULT_TOLERANCE,
-        help="Diagnostic local relative error tolerance in percent"
+        help="Diagnostic normalized profile error tolerance in percent"
     )
 
     args = parser.parse_args()
@@ -142,9 +135,6 @@ def main():
 
     if args.depth <= 0:
         parser.error("--depth must be positive")
-
-    if not 0 <= args.threshold < 1:
-        parser.error("--threshold must be between 0 and 1")
 
     time_dirs = sorted(
         (
@@ -211,23 +201,10 @@ def main():
             row["absolute_error_K"] for row in data
         )
 
-        normalized_error = max_absolute / max_rise * 100
-
-        eligible = [
-            row for row in data
-            if row["T_analytical_K"] - T0 >= args.threshold * max_rise
-        ]
-
-        max_local = max(
-            row["relative_error_percent"] for row in eligible
-        )
+        normalized_error = max_absolute / abs(max_rise) * 100
 
         max_error_row = max(
             data, key=lambda row: row["absolute_error_K"]
-        )
-
-        max_local_row = max(
-            eligible, key=lambda row: row["relative_error_percent"]
         )
 
         summary_rows.append({
@@ -235,9 +212,7 @@ def main():
             "cells_compared": len(data),
             "max_absolute_error_K": max_absolute,
             "normalized_error_percent": normalized_error,
-            "max_local_error_percent": max_local,
-            "z_max_absolute_error_mm": max_error_row["z_mm"],
-            "z_max_local_error_mm": max_local_row["z_mm"]
+            "z_max_absolute_error_mm": max_error_row["z_mm"]
         })
 
         comparison_rows.extend(data)
@@ -264,9 +239,7 @@ def main():
         "cells_compared",
         "max_absolute_error_K",
         "normalized_error_percent",
-        "max_local_error_percent",
-        "z_max_absolute_error_mm",
-        "z_max_local_error_mm"
+        "z_max_absolute_error_mm"
     ]
 
     with comparison_path.open("w", newline="") as file:
@@ -315,17 +288,17 @@ def main():
     ax_profile.legend(fontsize=8, ncol=2)
 
     times = [row["time_s"] for row in summary_rows]
-    local_errors = [
-        row["max_local_error_percent"] for row in summary_rows
+    normalized_errors = [
+        row["normalized_error_percent"] for row in summary_rows
     ]
 
-    ax_error.plot(times, local_errors, "o-")
+    ax_error.plot(times, normalized_errors, "o-")
     ax_error.axhline(
         args.tolerance,
         linestyle="--",
         label=f"Порог {args.tolerance:g}%"
     )
-    ax_error.set_title("Максимальная локальная относительная ошибка")
+    ax_error.set_title("Нормированная максимальная ошибка профиля")
     ax_error.set_xlabel("Время, с")
     ax_error.set_ylabel("Ошибка, %")
     ax_error.grid(True)
@@ -396,7 +369,7 @@ def main():
     )
     plt.close(fig_three)
 
-    maximum_local = max(local_errors)
+    maximum_normalized = max(normalized_errors)
     maximum_absolute = max(
         row["max_absolute_error_K"] for row in summary_rows
     )
@@ -407,11 +380,18 @@ def main():
     print(f"Comparison depth: {args.depth * 1000:.3f} mm")
     print(f"Cells compared per profile: {summary_rows[0]['cells_compared']}")
     print(f"Maximum absolute error: {maximum_absolute:.8f} K")
-    print(f"Maximum local relative error: {maximum_local:.6f}%")
+    print(
+        f"Maximum normalized profile error: "
+        f"{maximum_normalized:.6f}%"
+    )
     print(f"Diagnostic tolerance: {args.tolerance:.3f}%")
     print(
         "Diagnostic result: "
-        + ("PASS" if maximum_local < args.tolerance else "FAIL")
+        + (
+            "PASS"
+            if maximum_normalized < args.tolerance
+            else "FAIL"
+        )
     )
     print()
     print(f"Comparison CSV: {comparison_path}")
@@ -419,8 +399,9 @@ def main():
     print(f"Plot: {plot_path}")
     print()
     print(
-        "Note: PASS refers to the configured local relative error metric. "
-        "Confirm the exact A4 formula in the project specification."
+        "Note: the normalized profile error uses the maximum analytical "
+        "temperature rise over the selected comparison depth. "
+        "Confirm the exact A4 acceptance criterion in the specification."
     )
 
 

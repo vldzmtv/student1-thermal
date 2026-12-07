@@ -1,0 +1,38 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      setsDict;
+}
+
+functions
+{
+    centreLine
+    {
+        type            sets;
+        libs            ("libsampling.so");
+
+        writeControl    writeTime;
+
+        setFormat       raw;
+        interpolationScheme cellPatchConstrained;
+
+        fields
+        (
+            T
+        );
+
+        sets
+        (
+            centreLine
+            {
+                type        uniform;
+                axis        distance;
+                start       (0.0005 0.0005 0);
+                end         (0.0005 0.0005 0.02);
+                nPoints     401;
+            }
+        );
+    }
+}

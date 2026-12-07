@@ -2,16 +2,28 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CASE_DIR="$ROOT_DIR/cases/00_adiabatic_cube"
 
-cd "$CASE_DIR"
+if [[ $# -ne 0 ]]; then
+    echo "Usage: ./Allclean"
+    exit 1
+fi
 
-foamListTimes -noZero -rm
+if [[ -z "${WM_PROJECT_DIR:-}" ]]; then
+    echo "ERROR: OpenFOAM environment is not loaded."
+    echo "Load the OpenFOAM v2406 environment first."
+    exit 1
+fi
 
-rm -rf postProcessing
-rm -rf constant/polyMesh
-rm -f "$ROOT_DIR/results/temperature.csv"
-rm -f "$ROOT_DIR/results/temperature_check.csv"
-rm -f "$ROOT_DIR/results/T_vs_time.png"
+echo "========================================"
+echo "Cleaning Case 00 — Adiabatic Cube"
+echo "========================================"
+bash "$ROOT_DIR/cases/00_adiabatic_cube/Allclean"
 
-echo "Allclean completed."
+echo
+echo "========================================"
+echo "Cleaning Case 01 — 1D Flux"
+echo "========================================"
+bash "$ROOT_DIR/cases/01_flux_1d/Allclean"
+
+echo
+echo "All standard cases cleaned successfully."

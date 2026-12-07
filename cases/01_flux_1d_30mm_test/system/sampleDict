@@ -1,0 +1,28 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      sampleDict;
+}
+
+setFormat raw;
+
+interpolationScheme cellPoint;
+
+fields
+(
+    T
+);
+
+sets
+(
+    centreLine
+    {
+        type    uniform;
+        axis    distance;
+        start   (0.0005 0.0005 0);
+        end     (0.0005 0.0005 0.02);
+        nPoints 401;
+    }
+);
